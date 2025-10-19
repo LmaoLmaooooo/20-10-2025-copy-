@@ -1,0 +1,231 @@
+/* Tổng thể */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffe6f2, #fff0f5);
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* --- Màn hình intro --- */
+#intro-screen {
+  margin-top: 8vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  transition: opacity 1s ease, transform 1s ease;
+  z-index: 5;
+}
+
+#intro-screen.fade-out {
+  opacity: 0;
+  transform: translateY(-40px);
+  pointer-events: none;
+}
+
+/* Tiêu đề */
+h1 {
+  font-family: 'Pacifico', cursive;
+  color: #e91e63;
+  margin-bottom: 10px;
+  text-shadow: 0 0 6px rgba(255, 120, 180, 0.4);
+}
+
+/* Input & Button */
+input {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ffc1d6;
+  width: 240px;
+  font-size: 16px;
+  outline: none;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(255, 192, 203, 0.3);
+  transition: box-shadow 0.3s ease;
+}
+
+input:focus {
+  box-shadow: 0 0 12px rgba(255, 140, 160, 0.5);
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px 25px;
+  background-color: #ff66a3;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  transform: scale(1.1);
+  background-color: #f50057;
+}
+
+/* --- Màn hình hiển thị thiệp --- */
+#card-screen {
+  position: relative;
+  opacity: 0;
+  transform: translateY(50px) scale(0.95);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+  
+  display: flex;
+  flex-direction: column; /* <- thêm dòng này */
+  align-items: center;    /* căn giữa phong bì và nút */
+  justify-content: flex-start; /* hoặc center nếu muốn */
+  gap: 20px; /* khoảng cách giữa phong bì và nút */
+}
+
+
+#card-screen.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* --- PHONG BÌ --- */
+.envelope {
+  position: relative;
+  width: 450px;
+  height: 320px;
+  background: #f48fb1;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+  perspective: 1000px;
+}
+
+.envelope:hover {
+  transform: scale(1.03);
+}
+
+/* --- NẮP PHONG BÌ --- */
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: #ec407a;
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  transform-origin: top;
+  transition: transform 1s ease-in-out;
+  z-index: 3;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+/* --- LÁ THƯ --- */
+.letter {
+  position: absolute;
+  bottom: -220px;
+  left: 6%;
+  width: 80%;
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(255, 105, 180, 0.4);
+  transform-origin: bottom center;
+  transition: bottom 1.5s cubic-bezier(0.23, 1, 0.32, 1), transform 1.5s, opacity 1.5s;
+  opacity: 0;
+  z-index: 1;
+}
+
+.envelope.open .letter {
+  bottom: 30px;
+  transform: translateY(-10px);
+  opacity: 1;
+}
+
+/* Tiêu đề và nội dung */
+#title {
+  font-family: 'Pacifico', cursive;
+  color: #e91e63;
+  margin-bottom: 10px;
+  font-size: 22px;
+  text-shadow: 0 0 4px rgba(255, 100, 160, 0.4);
+}
+
+#message {
+  font-size: 17px;
+  color: #444;
+  min-height: 100px;
+  white-space: pre-line;
+  line-height: 1.5;
+  animation: fadeInText 2s ease-in-out;
+}
+
+@keyframes fadeInText {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- HOA RƠI --- */
+.flower {
+  position: absolute;
+  top: -50px;
+  font-size: 22px;
+  animation: fall linear forwards;
+  z-index: 10;
+  opacity: 0.9;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* --- TIA LẤP LÁNH --- */
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #fff 0%, #ffcce0 40%, transparent 70%);
+  border-radius: 50%;
+  animation: sparkle 1.5s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes sparkle {
+  0% { transform: scale(0.5); opacity: 0.8; }
+  50% { transform: scale(1.5); opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+
+.gift-btn {
+  background-color: #ff99c8;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  transition: transform 0.2s, background-color 0.3s;
+}
+
+.gift-btn:hover {
+  background-color: #ff70a6;
+  transform: scale(1.08);
+}
